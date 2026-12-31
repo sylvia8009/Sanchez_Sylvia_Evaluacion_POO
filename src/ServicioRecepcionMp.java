@@ -26,6 +26,9 @@ public class ServicioRecepcionMp {
         } catch (DatosRecepcionInvalidosException datosException) {
             notificador.notificar("Rechazado por datos invalidos: " + datosException.getMessage());
             return false;
+        } catch (RecepcionMpException recepcionException) {
+            notificador.notificar("Rechazado por error de recepcion: " + recepcionException.getMessage());
+            return false;
         }
     }
 }
