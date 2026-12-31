@@ -7,16 +7,25 @@ public class ServicioRecepcionMp {
         this.notificador = notificador;
     }
 
-    /**
-     * TODO 2: Registrar el lote controlando excepciones especificas.
-     * - Invocar validador.validar(detalle) dentro de un bloque try.
-     * - Si es valido: agregar detalle a recepcion, notificar con notificador.notificar(...)
-     *   y retornar true.
-     * - Capturar por separado PesoFueraDeRangoException y DatosRecepcionInvalidosException
-     *   (sin catch vacio ni catch generico Exception), informar en una linea y retornar false.
-     */
     public boolean registrarLote(Recepcion recepcion, RecepcionDetalle detalle) {
-        // TODO 2: Implemente aqui el control estructurado de excepciones y registro.
-        return false;
+        if (recepcion == null) {
+            notificador.notificar("Error: la recepcion no puede ser nula.");
+            return false;
+        }
+
+        try {
+            validador.validar(detalle);
+            recepcion.agregarDetalle(detalle);
+            notificador.notificar(
+                    "Lote registrado: " + detalle.getProducto().getNombre()
+                            + " (" + detalle.getPeso() + " kg)");
+            return true;
+        } catch (PesoFueraDeRangoException rangoException) {
+            notificador.notificar("Rechazado por rango de peso: " + rangoException.getMessage());
+            return false;
+        } catch (DatosRecepcionInvalidosException datosException) {
+            notificador.notificar("Rechazado por datos invalidos: " + datosException.getMessage());
+            return false;
+        }
     }
 }
